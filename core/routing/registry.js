@@ -29,6 +29,22 @@ export function flattenRoutes(routes, parentPath = '') {
 export function createRouteRegistry() {
   /** @type {Map<string, RouteDef[]>} */
   const sources = new Map();
+
+  /** Splits routes into top-level routes and routes that mount under another route's id. */
+  function split() {
+    /** @type {RouteDef[]} */
+    const top = [];
+    /** @type {Map<string, RouteDef[]>} */
+    const mounted = new Map();
+    for (const routes of sources.values()) {
+      for (const route of routes) {
+        if (route.mount) mounted.set(route.mount, [...(mounted.get(route.mount) ?? []), route]);
+        else top.push(route);
+      }
+    }
+    return { top, mounted };
+  }
+
   return {
     /** Register (or replace) the routes owned by `source`, for example "core" or "billing". */
     add(source, routes) {
@@ -38,12 +54,32 @@ export function createRouteRegistry() {
     remove(source) {
       sources.delete(source);
     },
-    /** @returns {RouteDef[]} */
+    /**
+     * All routes as one tree. A route with `mount: 'app'` becomes a child of the route with `id: 'app'`.
+     * @returns {RouteDef[]}
+     */
     all() {
-      return [...sources.values()].flat();
+      const { top, mounted } = split();
+      /** @param {RouteDef} route @returns {RouteDef} */
+      const attach = (route) => {
+        const extra = (route.id && mounted.get(route.id)) || [];
+        if (!route.children && extra.length === 0) return route;
+        return { ...route, children: [...(route.children ?? []), ...extra].map(attach) };
+      };
+      return top.map(attach);
+    },
+    /** Mounted routes whose target id does not exist (a module installed without its host). */
+    orphans() {
+      const { mounted } = split();
+      const ids = new Set(
+        flattenRoutes(this.all())
+          .map((r) => r.id)
+          .filter(Boolean),
+      );
+      return [...mounted.entries()].filter(([id]) => !ids.has(id)).flatMap(([, routes]) => routes);
     },
     /**
-     * Navigation items for an area ("app", "public"), sorted by nav.order.
+     * Navigation items for an area ("app", "public", "settings"), sorted by nav.order.
      * @param {string} area
      */
     navigation(area) {
@@ -53,6 +89,7 @@ export function createRouteRegistry() {
         .map((r) => ({
           ...r.nav,
           to: r.fullPath,
+          end: r.nav?.end ?? Boolean(r.index),
           access: r.access ?? 'public',
           permission: r.permission,
         }));

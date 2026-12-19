@@ -21,9 +21,11 @@ export const anonymousAccess = {
 
 const AccessContext = createContext(anonymousAccess);
 
-/** @param {{value?: Partial<AccessValue>, children: any}} props */
+/** Nested providers merge over their parent. @param {{value?: Partial<AccessValue>, children: any}} props */
 export function AccessProvider({ value, children }) {
-  const merged = useMemo(() => ({ ...anonymousAccess, ...value }), [value]);
+  // Nested providers refine the outer one: Authentication supplies the user, Roles then adds can().
+  const parent = useContext(AccessContext);
+  const merged = useMemo(() => ({ ...parent, ...value }), [parent, value]);
   return <AccessContext.Provider value={merged}>{children}</AccessContext.Provider>;
 }
 

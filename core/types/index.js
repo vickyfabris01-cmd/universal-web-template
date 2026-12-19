@@ -15,6 +15,8 @@
 
 /**
  * @typedef {object} RouteDef
+ * @property {string} [id]                       Lets other modules mount routes under this one.
+ * @property {string} [mount]                    Attach this route as a child of the route with this id.
  * @property {string} [path]
  * @property {boolean} [index]
  * @property {any} [element]                      React element to render.
@@ -24,6 +26,17 @@
  * @property {string} [title]
  * @property {NavMeta} [nav]
  * @property {RouteDef[]} [children]
+ */
+
+/**
+ * What every module's index.js exports (use defineModule).
+ * @typedef {object} ModuleDefinition
+ * @property {string} name
+ * @property {string} version
+ * @property {string[]} [dependsOn]       Module names that must be installed (and are initialised first).
+ * @property {RouteDef[]} [routes]
+ * @property {{key: string, description: string}[]} [permissions]
+ * @property {any[]} [providers]          React components that wrap the app, outermost first.
  */
 
 export {};

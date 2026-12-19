@@ -13,6 +13,7 @@
  * @property {{loginPath: string, afterLoginPath: string, forbiddenPath: string}} routing
  * @property {{titleTemplate: string, defaultTitle: string, defaultDescription: string}} seo
  * @property {{email: string}} contact
+ * @property {{buckets: Record<string, {provider: string, bucket: string, public?: boolean}>}} storage Named buckets mapped to providers.
  */
 
 /** @type {AppConfig} */
@@ -30,6 +31,7 @@ export const defaultConfig = {
     defaultDescription: 'A reusable foundation for websites and web applications.',
   },
   contact: { email: '' },
+  storage: { buckets: {} },
 };
 
 const isPlainObject = (/** @type {any} */ v) => v && typeof v === 'object' && !Array.isArray(v);

@@ -47,7 +47,11 @@ export function createHttpClient(options = {}) {
     req.signal?.addEventListener('abort', () => controller.abort());
 
     const hasBody = req.body !== undefined;
-    const isForm = typeof FormData !== 'undefined' && req.body instanceof FormData;
+    // FormData, Blob and ArrayBuffer bodies are sent as they are; everything else is JSON.
+    const isForm =
+      (typeof FormData !== 'undefined' && req.body instanceof FormData) ||
+      (typeof Blob !== 'undefined' && req.body instanceof Blob) ||
+      req.body instanceof ArrayBuffer;
     const extra = (await getHeaders?.()) ?? {};
 
     /** @type {Response} */
