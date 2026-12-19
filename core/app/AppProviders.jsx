@@ -1,11 +1,16 @@
 import { AccessProvider } from '../routing/index.js';
+import { ThemeProvider, ToastProvider } from '../ui/index.js';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
 
-/** Global providers. Modules that need one (auth, toasts, theme) are added here. */
+/** Global providers. Modules that need one (for example auth) are added here. */
 export function AppProviders({ children }) {
   return (
     <ErrorBoundary>
-      <AccessProvider>{children}</AccessProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <AccessProvider>{children}</AccessProvider>
+        </ToastProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

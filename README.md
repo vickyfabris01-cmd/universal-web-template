@@ -11,6 +11,8 @@ bash scripts/setup.sh   # see docs/setup.md for Node/nvm install
 npm run dev
 ```
 
+Then open `/` (public site demo), `/components` (design system) and `/app` (dashboard shell demo).
+
 ## Scripts
 
 | Command                   | What it does                                       |
@@ -29,6 +31,8 @@ Phases 1-3 complete (repository, core, design system). See [docs/roadmap.md](doc
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Core foundation](docs/core.md)
+- [Design system](docs/design-system.md)
 - [Conventions](docs/conventions.md)
 - [Versioning](docs/versioning.md)
 - [Setup](docs/setup.md)

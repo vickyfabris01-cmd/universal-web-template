@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 import { useState } from 'react';
 import { ErrorBoundary, getHealth, routeRegistry, AppProviders } from '@core/app';
-import { RouteErrorPage } from '@core/app/pages.jsx';
+import { RouteErrorPage } from '@core/app/pages';
 import { toRouteObject } from '@core/routing';
 
 function Bomb() {

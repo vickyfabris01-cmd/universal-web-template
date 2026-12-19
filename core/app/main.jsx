@@ -7,7 +7,7 @@ import { logger } from '../logging/index.js';
 import { assertNoClientSecrets } from '../security/index.js';
 import { createAppRouter } from '../routing/index.js';
 import { AppProviders } from './AppProviders.jsx';
-import { RouteErrorPage } from './pages.jsx';
+import { RouteErrorPage } from './pages/index.js';
 import { routeRegistry } from './routes.jsx';
 
 const rootElement = document.getElementById('root');

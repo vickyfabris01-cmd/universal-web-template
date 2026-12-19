@@ -9,6 +9,7 @@
  * @property {string} [icon]    Icon name from core/ui icons.
  * @property {number} [order]   Lower numbers appear first.
  * @property {string} [group]   Optional section heading in the sidebar.
+ * @property {boolean} [end]    Active only on the exact path. Defaults to true for index routes.
  * @property {string} [area]    Which navigation this belongs to, for example "app" or "public".
  */
 

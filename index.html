@@ -6,6 +6,18 @@
     <meta name="theme-color" content="#1f6f5c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Universal Web Foundation</title>
+    <script>
+      // Applies the saved theme before first paint to avoid a light flash. Key matches appConfig.theme.storageKey.
+      (function () {
+        try {
+          var mode = localStorage.getItem('uwf-theme') || 'system';
+          var dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,3 +1,138 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Design tokens. Colours are space-separated RGB triplets so Tailwind can apply opacity.
+ * Brand shades (--brand-*) are overwritten at runtime from appConfig.brand.primary
+ * by the ThemeProvider; the values here are the first-paint defaults (pine green).
+ */
+@layer base {
+  :root {
+    --brand-50: 237 247 244;
+    --brand-100: 211 237 229;
+    --brand-200: 168 218 203;
+    --brand-300: 119 191 170;
+    --brand-400: 69 156 134;
+    --brand-500: 38 126 106;
+    --brand-600: 31 111 92;
+    --brand-700: 26 90 76;
+    --brand-800: 24 72 62;
+    --brand-900: 22 59 51;
+    --brand-950: 12 33 29;
+
+    --bg: 246 247 246;
+    --surface: 255 255 255;
+    --surface-muted: 238 241 240;
+    --line: 218 224 222;
+    --line-strong: 190 199 196;
+    --fg: 23 32 30;
+    --fg-muted: 80 94 90;
+    --fg-subtle: 98 112 108;
+    --shadow: 16 28 25;
+
+    --success: 22 128 77;
+    --success-soft: 225 244 233;
+    --warning: 166 97 9;
+    --warning-soft: 253 241 214;
+    --danger: 190 38 54;
+    --danger-soft: 252 228 230;
+    --info: 36 99 190;
+    --info-soft: 224 235 252;
+
+    --font-sans:
+      ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+      sans-serif;
+    --font-display: var(--font-sans);
+    --radius-control: 0.375rem;
+    --radius-panel: 0.625rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 17 22 21;
+    --surface: 24 31 30;
+    --surface-muted: 32 41 39;
+    --line: 46 58 55;
+    --line-strong: 70 85 81;
+    --fg: 232 238 236;
+    --fg-muted: 168 181 177;
+    --fg-subtle: 130 144 140;
+    --shadow: 0 0 0;
+
+    --success: 74 200 130;
+    --success-soft: 22 52 38;
+    --warning: 235 170 60;
+    --warning-soft: 58 44 16;
+    --danger: 245 120 130;
+    --danger-soft: 66 26 31;
+    --info: 120 170 245;
+    --info-soft: 24 40 66;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-bg font-sans text-base text-fg antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand-500));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Long-form article text (blog posts, legal pages). */
+@layer components {
+  .prose-lite {
+    @apply max-w-prose text-fg-muted;
+    line-height: 1.75;
+  }
+  .prose-lite h2 {
+    @apply mt-10 text-2xl font-semibold text-fg;
+  }
+  .prose-lite h3 {
+    @apply mt-8 text-xl font-semibold text-fg;
+  }
+  .prose-lite p,
+  .prose-lite ul,
+  .prose-lite ol {
+    @apply mt-4;
+  }
+  .prose-lite ul {
+    @apply list-disc pl-6;
+  }
+  .prose-lite ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-lite a {
+    @apply text-brand-700 underline underline-offset-4 dark:text-brand-300;
+  }
+  .prose-lite blockquote {
+    @apply mt-6 border-l-2 border-line-strong pl-4 italic;
+  }
+  .prose-lite code {
+    @apply rounded bg-surface-muted px-1 py-0.5 text-sm text-fg;
+  }
+}
