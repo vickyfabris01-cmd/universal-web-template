@@ -1,0 +1,35 @@
+# Universal Web Foundation
+
+A reusable foundation for starting new websites and web applications quickly: a **core**, a set of independent **modules**, and a **generator** that assembles them into fresh, independent projects.
+
+Stack: React + Vite, Tailwind CSS, React Router, Supabase (PostgreSQL + Auth, used directly), Cloudflare Pages/Workers. JavaScript with JSDoc types. English only.
+
+## Quick start (Linux Mint)
+
+```bash
+bash scripts/setup.sh   # see docs/setup.md for Node/nvm install
+npm run dev
+```
+
+## Scripts
+
+| Command                   | What it does                                       |
+| ------------------------- | -------------------------------------------------- |
+| `npm run dev`             | Start the dev server                               |
+| `npm run build`           | Production build (also emits `health.json`)        |
+| `npm test`                | Unit and component tests (Vitest)                  |
+| `npm run typecheck`       | Check JSDoc contracts with the TypeScript compiler |
+| `npm run lint` / `format` | ESLint / Prettier                                  |
+| `npm run check`           | Everything above, as one gate                      |
+
+## Status
+
+Phases 1-3 complete (repository, core, design system). See [docs/roadmap.md](docs/roadmap.md).
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Conventions](docs/conventions.md)
+- [Versioning](docs/versioning.md)
+- [Setup](docs/setup.md)
+- [Roadmap](docs/roadmap.md)

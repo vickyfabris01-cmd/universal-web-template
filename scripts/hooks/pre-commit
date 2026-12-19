@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Fast checks before every commit. Bypass in an emergency with: git commit --no-verify
+set -euo pipefail
+npm run lint --silent
+npm run typecheck --silent
+npm test --silent

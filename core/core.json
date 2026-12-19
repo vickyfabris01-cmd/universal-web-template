@@ -1,0 +1,6 @@
+{
+  "name": "core",
+  "version": "0.1.0",
+  "description": "Universal Web Foundation core: app architecture, config, routing, services, security, logging and UI system.",
+  "tag": "core-v0.1.0"
+}
