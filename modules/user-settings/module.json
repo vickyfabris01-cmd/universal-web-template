@@ -1,0 +1,17 @@
+{
+  "name": "user-settings",
+  "version": "0.1.0",
+  "description": "Per-user preferences saved to the database: theme, notification choices and general settings.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": { "authentication": ">=0.1.0 <1.0.0" },
+  "packages": {},
+  "adapters": [],
+  "database": { "migrations": ["user_settings_001_preferences.sql"] },
+  "env": [],
+  "routes": [{ "path": "/app/settings/notifications", "access": "protected" }],
+  "permissions": [],
+  "provides": ["preferences", "preferences.usePreferences", "preferences.isNotificationEnabled"],
+  "setup": [
+    "Run the migration. Each user's preferences are stored in one row of user_preferences, readable and editable only by that user."
+  ]
+}

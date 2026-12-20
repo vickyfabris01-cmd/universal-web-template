@@ -21,7 +21,8 @@ export function RouteGuard({ access = 'public', permission, children }) {
     return <Navigate to={appConfig.routing.loginPath} state={{ from: location }} replace />;
   }
   if (access === 'guest' && isAuthenticated) {
-    return <Navigate to={appConfig.routing.afterLoginPath} replace />;
+    const from = location.state?.from?.pathname;
+    return <Navigate to={from ?? appConfig.routing.afterLoginPath} replace />;
   }
   if (permission && !can(permission)) {
     return isAuthenticated ? (

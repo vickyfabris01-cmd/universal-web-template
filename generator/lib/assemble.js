@@ -134,9 +134,9 @@ export function assembleProject({
   for (const doc of DOCS)
     if (existsSync(path.join(masterRoot, 'docs', doc)))
       copyTree(path.join(masterRoot, 'docs', doc), path.join(dest, 'docs', doc));
-  // Module tests validate their manifest with these two files, so they travel with the project.
+  // Module tests validate their manifest with these files, so they travel with the project.
   mkdirSync(path.join(dest, 'generator', 'lib'), { recursive: true });
-  for (const f of ['manifest.js', 'semver.js'])
+  for (const f of ['manifest.js', 'semver.js', 'contract.js'])
     copyTree(path.join(masterRoot, 'generator', 'lib', f), path.join(dest, 'generator', 'lib', f));
 
   // 2. Selected modules (with their own tests and docs)

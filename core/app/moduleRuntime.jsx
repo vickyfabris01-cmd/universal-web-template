@@ -30,6 +30,7 @@ export function defineModule(def) {
     routes: def.routes ?? [],
     permissions,
     providers: def.providers ?? [],
+    slots: def.slots ?? {},
   });
 }
 
@@ -95,11 +96,40 @@ export function createPermissionRegistry() {
 export const permissionRegistry = createPermissionRegistry();
 
 /**
+ * Extension points the core exposes (for example "headerActions"). Modules fill them through
+ * their definition's `slots`; the core renders them with <Slot name="..." />.
+ */
+export function createSlotRegistry() {
+  /** @type {Map<string, Record<string, any[]>>} */
+  const sources = new Map();
+  return {
+    add(source, slots) {
+      sources.set(source, slots);
+    },
+    clear() {
+      sources.clear();
+    },
+    /** @param {string} name */
+    get: (name) => [...sources.values()].flatMap((slots) => slots[name] ?? []),
+  };
+}
+
+export const slotRegistry = createSlotRegistry();
+
+/** Renders every component registered for a slot, in module order. */
+export function Slot({ name, registry = slotRegistry }) {
+  return registry.get(name).map((Component, i) => <Component key={i} />);
+}
+
+/**
  * Registers every module's routes and permissions. Returns the modules in initialisation order.
  * @param {ModuleDefinition[]} modules
  * @param {{routeRegistry: ReturnType<typeof import('../routing/registry.js').createRouteRegistry>, permissions?: ReturnType<typeof createPermissionRegistry>}} targets
  */
-export function registerModules(modules, { routeRegistry, permissions = permissionRegistry }) {
+export function registerModules(
+  modules,
+  { routeRegistry, permissions = permissionRegistry, slots = slotRegistry },
+) {
   const ordered = sortModules(modules);
   const seen = new Map();
   for (const mod of ordered) {
@@ -112,6 +142,7 @@ export function registerModules(modules, { routeRegistry, permissions = permissi
     }
     routeRegistry.add(mod.name, mod.routes ?? []);
     permissions.add(mod.name, mod.permissions ?? []);
+    slots.add(mod.name, mod.slots ?? {});
   }
   return ordered;
 }

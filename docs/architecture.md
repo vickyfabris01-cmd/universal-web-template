@@ -44,3 +44,11 @@ security (core/security) and logging (core/logging) are usable from every layer.
 | `core/logging`  | Levelled logger with redaction                                 |
 | `core/ui`       | Design tokens, components, layouts, themes                     |
 | `core/types`    | Shared JSDoc typedefs                                          |
+
+## Modules at run time
+
+`core/app/installedModules.js` discovers `modules/*/index.js`. `registerModules()` orders them by `dependsOn`, registers routes (into the route registry, optionally mounted under a core route id), permissions (into the permission registry) and slots; `AppProviders` nests their providers in the same order. Access flows through one context: Authentication supplies the user, Roles adds `can()`, and route guards read it.
+
+## Generated projects
+
+`npm run generate` copies the core, adapters, tooling and only the selected modules (plus dependencies) into a new folder, applies the project's name and brand, merges module packages and env variables, writes database migrations to `supabase/migrations/` in dependency order, records versions in `uwf.manifest.json` and starts a fresh Git repository. Nothing links the project back to the template.

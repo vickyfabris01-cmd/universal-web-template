@@ -1,0 +1,30 @@
+{
+  "name": "user-management",
+  "version": "0.1.0",
+  "description": "User profiles, account status (active or suspended), user search and an administrator user list.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": ["storage"],
+  "database": {
+    "migrations": ["user_management_001_profiles.sql", "user_management_002_avatar_storage.sql"]
+  },
+  "env": [],
+  "routes": [
+    { "path": "/app/users", "access": "protected", "permission": "users.read" },
+    { "path": "/app/settings/profile", "access": "protected" }
+  ],
+  "permissions": [
+    { "key": "users.read", "description": "View the user list and profiles" },
+    { "key": "users.manage", "description": "Suspend and reactivate accounts" }
+  ],
+  "provides": ["profiles", "profiles.service", "profiles.useProfile"],
+  "setup": [
+    "Run the migrations. A profile row is created automatically for every new sign-up, and existing users are backfilled.",
+    "Optional avatars: map a bucket named \"avatars\" in appConfig.storage.buckets (Supabase or R2). Migration 002 creates the Supabase bucket and its policies.",
+    "Suspending a user bans their Supabase login. Their current access token keeps working until it expires (up to one hour by default); shorten the JWT expiry in Supabase if that matters for your project."
+  ]
+}

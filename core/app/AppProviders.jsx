@@ -1,14 +1,20 @@
 import { AccessProvider } from '../routing/index.js';
 import { ThemeProvider, ToastProvider } from '../ui/index.js';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
+import { ModuleProviders } from './moduleRuntime.jsx';
 
-/** Global providers. Modules that need one (for example auth) are added here. */
-export function AppProviders({ children }) {
+/**
+ * Global providers. Installed modules add theirs (sign-in state, permissions, profile...) inside,
+ * in dependency order, so each can use the ones before it.
+ */
+export function AppProviders({ children, modules = [] }) {
   return (
     <ErrorBoundary>
       <ThemeProvider>
         <ToastProvider>
-          <AccessProvider>{children}</AccessProvider>
+          <AccessProvider>
+            <ModuleProviders modules={modules}>{children}</ModuleProviders>
+          </AccessProvider>
         </ToastProvider>
       </ThemeProvider>
     </ErrorBoundary>

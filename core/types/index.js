@@ -37,6 +37,7 @@
  * @property {RouteDef[]} [routes]
  * @property {{key: string, description: string}[]} [permissions]
  * @property {any[]} [providers]          React components that wrap the app, outermost first.
+ * @property {Record<string, any[]>} [slots]  Components for named extension points, for example { headerActions: [UserMenu] }.
  */
 
 export {};

@@ -7,8 +7,10 @@ import { logger } from '../logging/index.js';
 import { assertNoClientSecrets } from '../security/index.js';
 import { createAppRouter } from '../routing/index.js';
 import { AppProviders } from './AppProviders.jsx';
+import { installedModules } from './installedModules.js';
+import { hasModule, registerModules } from './moduleRuntime.jsx';
 import { RouteErrorPage } from './pages/index.js';
-import { routeRegistry } from './routes.jsx';
+import { registerCoreRoutes, routeRegistry, shouldProtectApp } from './routes.jsx';
 
 const rootElement = document.getElementById('root');
 
@@ -44,11 +46,34 @@ function start() {
     return;
   }
 
-  logger.info('app starting', { env: env.values.VITE_APP_ENV });
+  let modules;
+  try {
+    modules = registerModules(installedModules, { routeRegistry });
+  } catch (error) {
+    renderConfigProblems([error.message]);
+    return;
+  }
+  registerCoreRoutes({
+    protectApp: shouldProtectApp({
+      authInstalled: hasModule(modules, 'authentication'),
+      supabaseConfigured: Boolean(env.values.VITE_SUPABASE_URL),
+      isProduction: env.values.VITE_APP_ENV === 'production',
+    }),
+  });
+  for (const orphan of routeRegistry.orphans())
+    logger.warn('a module route has no host route to mount under', {
+      path: orphan.path,
+      mount: orphan.mount,
+    });
+
+  logger.info('app starting', {
+    env: env.values.VITE_APP_ENV,
+    modules: modules.map((m) => `${m.name}@${m.version}`),
+  });
   const router = createAppRouter(routeRegistry.all(), { errorElement: <RouteErrorPage /> });
   createRoot(rootElement).render(
     <StrictMode>
-      <AppProviders>
+      <AppProviders modules={modules}>
         <RouterProvider router={router} />
       </AppProviders>
     </StrictMode>,

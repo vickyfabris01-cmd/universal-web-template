@@ -26,13 +26,15 @@ Then open `/` (public site demo), `/components` (design system) and `/app` (dash
 
 ## Status
 
-Phases 1-3 complete (repository, core, design system). See [docs/roadmap.md](docs/roadmap.md).
+Phases 1-5 complete: repository, core, design system, module architecture, generator prototype and the identity modules (authentication, roles-permissions, user-management, user-settings). See [docs/roadmap.md](docs/roadmap.md).
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
 - [Core foundation](docs/core.md)
 - [Design system](docs/design-system.md)
+- [Building modules](docs/modules.md)
+- [Adapters](docs/adapters.md)
 - [Conventions](docs/conventions.md)
 - [Versioning](docs/versioning.md)
 - [Setup](docs/setup.md)

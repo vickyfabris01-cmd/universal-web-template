@@ -13,7 +13,7 @@
 
 ## Tests
 
-- Vitest + React Testing Library. Tests live in `tests/` mirroring the source tree (`tests/core/...`, `tests/modules/<name>/...`).
+- Vitest + React Testing Library. Core and adapter tests live in `tests/` mirroring the source tree (`tests/core/...`, `tests/adapters/...`). Module tests live inside the module (`modules/<name>/tests/`) so they travel with it. Cross-module tests are in `tests/integration/`.
 - Import test helpers from `vitest` explicitly (no globals).
 - A feature is done when its tests pass. Security-relevant code gets negative tests.
 

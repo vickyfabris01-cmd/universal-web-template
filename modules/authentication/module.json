@@ -1,0 +1,26 @@
+{
+  "name": "authentication",
+  "version": "0.1.0",
+  "description": "Sign up, sign in, password recovery, email verification and session state using Supabase Auth.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {},
+  "packages": {},
+  "adapters": [],
+  "database": { "migrations": [] },
+  "env": [],
+  "routes": [
+    { "path": "/login", "access": "guest" },
+    { "path": "/register", "access": "guest" },
+    { "path": "/forgot-password", "access": "guest" },
+    { "path": "/reset-password", "access": "public" },
+    { "path": "/verify-email", "access": "public" },
+    { "path": "/app/settings/account", "access": "protected" }
+  ],
+  "permissions": [],
+  "provides": ["auth.session", "auth.user", "auth.userMenu"],
+  "setup": [
+    "In Supabase, open Authentication > URL Configuration. Set Site URL to your site and add <site>/reset-password and <site>/login to Redirect URLs.",
+    "In Authentication > Providers > Email, decide whether email confirmation is required and set the minimum password length (the app enforces 8).",
+    "Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env."
+  ]
+}

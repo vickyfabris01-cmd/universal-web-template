@@ -275,7 +275,8 @@ describe('SEO', () => {
         image="javascript:alert(1)"
       />,
     );
-    expect(document.title).toBe('Pricing | Universal Web Foundation');
+    expect(document.title).toBe(pageTitle('Pricing'));
+    expect(document.title).toMatch(/^Pricing \| /);
     expect(document.head.querySelector('meta[name="description"]')).toHaveAttribute(
       'content',
       'Plans and prices',
@@ -340,10 +341,11 @@ describe('demo application', () => {
     ).toEqual(['Overview', 'Settings']);
   });
 
-  it('settings redirects to profile and the appearance page changes the theme', async () => {
+  it('settings redirects to the first section and the appearance page changes the theme', async () => {
     renderAt('/app/settings');
-    expect(await screen.findByRole('heading', { name: 'Profile', level: 3 })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('link', { name: 'Appearance' }));
+    expect(
+      await screen.findByRole('heading', { name: 'Appearance', level: 3 }),
+    ).toBeInTheDocument();
     await userEvent.click(screen.getByLabelText('Dark'));
     await waitFor(() => expect(document.documentElement).toHaveClass('dark'));
     document.documentElement.classList.remove('dark');
