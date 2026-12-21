@@ -110,6 +110,7 @@ describe('the real app with every identity module installed', () => {
     expect(modules.map((m) => m.name)).toEqual([
       'authentication',
       'roles-permissions',
+      'content-management',
       'user-management',
       'user-settings',
     ]);
@@ -118,7 +119,7 @@ describe('the real app with every identity module installed', () => {
         .all()
         .map((p) => p.key)
         .sort(),
-    ).toEqual(['roles.assign', 'roles.manage', 'roles.read', 'users.manage', 'users.read']);
+    ).toEqual(['content.manage', 'roles.assign', 'roles.manage', 'roles.read', 'users.manage', 'users.read']);
     expect(routeRegistry.orphans()).toEqual([]);
     expect(routeRegistry.navigation('settings').map((s) => s.label)).toEqual([
       'Profile',
@@ -130,6 +131,7 @@ describe('the real app with every identity module installed', () => {
       'Overview',
       'Users',
       'Roles',
+      'Content',
       'Settings',
     ]);
   });
@@ -151,7 +153,7 @@ describe('the real app with every identity module installed', () => {
       within(nav)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Overview', 'Users', 'Roles', 'Settings']);
+    ).toEqual(['Overview', 'Users', 'Roles', 'Content', 'Settings']);
     expect(screen.getByText('me@b.co')).toBeInTheDocument();
     await userEvent.click(screen.getAllByRole('button', { name: 'Sign out' })[0]);
     expect(calls.signOut).toBe(1);

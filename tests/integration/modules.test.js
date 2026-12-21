@@ -19,6 +19,7 @@ describe('the module set in this repository', () => {
     expect(problems).toEqual([]);
     expect([...modules.keys()].sort()).toEqual([
       'authentication',
+      'content-management',
       'roles-permissions',
       'user-management',
       'user-settings',
@@ -42,6 +43,7 @@ describe('the module set in this repository', () => {
     const keys = [...modules.values()].flatMap((m) => m.manifest.permissions.map((p) => p.key));
     expect(new Set(keys).size).toBe(keys.length);
     expect(keys.sort()).toEqual([
+      'content.manage',
       'roles.assign',
       'roles.manage',
       'roles.read',
@@ -67,6 +69,7 @@ describe('database migrations across modules', () => {
       'core_001_foundation.sql',
       'roles_permissions_001_core.sql',
       'roles_permissions_002_seed_roles.sql',
+      'content_management_001_pages.sql',
       'user_management_001_profiles.sql',
       'user_management_002_avatar_storage.sql',
       'user_settings_001_preferences.sql',

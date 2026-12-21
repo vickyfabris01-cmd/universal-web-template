@@ -1,0 +1,15 @@
+{
+  "name": "content-management",
+  "version": "0.1.0",
+  "description": "Pages with draft and published states, edited by staff and readable by the public once published.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": { "authentication": ">=0.1.0 <1.0.0", "roles-permissions": ">=0.1.0 <1.0.0" },
+  "packages": {},
+  "adapters": [],
+  "database": { "migrations": ["content_management_001_pages.sql"] },
+  "env": [],
+  "routes": [{ "path": "/app/content", "access": "protected" }],
+  "permissions": [{ "key": "content.manage", "description": "Create, edit and publish pages" }],
+  "provides": ["content.pages"],
+  "setup": ["Run the migration, then grant content.manage to the roles that edit content."]
+}
