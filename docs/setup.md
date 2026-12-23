@@ -34,3 +34,7 @@ git push -u origin main --tags
 npx playwright install --with-deps chromium
 npm run e2e
 ```
+
+## End-to-end tests
+
+Install browsers once with `npx playwright install`, then run `npm run e2e`. The config builds the app, serves it on port 4173 and runs the specs in `tests/e2e` on desktop and phone sizes.

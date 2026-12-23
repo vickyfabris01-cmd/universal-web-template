@@ -1,0 +1,21 @@
+{
+  "name": "reports",
+  "version": "0.1.0",
+  "description": "Summary report of orders, revenue and products for administrators.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0",
+    "orders": ">=0.1.0 <1.0.0",
+    "payments": ">=0.1.0 <1.0.0",
+    "products": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": { "migrations": ["reports_001_summary.sql"] },
+  "env": [],
+  "routes": [{ "path": "/app/reports", "access": "protected" }],
+  "permissions": [{ "key": "reports.read", "description": "View reports" }],
+  "provides": ["reports"],
+  "setup": ["Run the migration, then grant reports.read to the roles that need it."]
+}

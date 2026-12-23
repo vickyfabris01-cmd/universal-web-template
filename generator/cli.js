@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // @ts-check
-// Prototype generator. Usage:
+// Project generator. Usage:
 //   npm run generate -- --name "Riverside School" --modules user-management --dest ../generated-projects/Riverside [--yes]
 //   npm run generate -- --list
 import path from 'node:path';
@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { assembleProject } from './lib/assemble.js';
 import { discoverModules } from './lib/registry.js';
 import { resolveModules } from './lib/resolve.js';
+import { expandSelection, loadPresets } from './lib/presets.js';
 
 const masterRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -38,6 +39,28 @@ async function main() {
     process.exit(1);
   }
 
+  const presets = loadPresets(path.join(masterRoot, 'generator', 'presets.json'));
+  if (args.presets) {
+    for (const [name, p] of Object.entries(presets)) console.log(`${name}\n    ${p.description}`);
+    return;
+  }
+
+  if (args.list && args.json) {
+    console.log(
+      JSON.stringify(
+        [...available.values()].map((m) => ({
+          name: m.name,
+          version: m.manifest.version,
+          description: m.manifest.description,
+          needs: Object.keys(m.manifest.dependencies),
+        })),
+        null,
+        2,
+      ),
+    );
+    return;
+  }
+
   if (args.list) {
     for (const m of [...available.values()].sort((a, b) => a.name.localeCompare(b.name))) {
       const deps = Object.keys(m.manifest.dependencies);
@@ -50,18 +73,23 @@ async function main() {
 
   if (typeof args.name !== 'string' || typeof args.dest !== 'string') {
     console.error(
-      'Usage: npm run generate -- --name "Project name" --dest <folder> [--modules a,b] [--description "..."] [--color #1F6F5C] [--no-git] [--yes]\n       npm run generate -- --list',
+      'Usage: npm run generate -- --name "Project name" --dest <folder> [--modules a,b] [--description "..."] [--preset minimal|content-site|business|full] [--color #1F6F5C] [--no-git] [--dry-run] [--yes]\n       npm run generate -- --list [--json]   npm run generate -- --presets',
     );
     process.exit(1);
   }
 
-  const selected =
+  const explicit =
     typeof args.modules === 'string'
       ? args.modules
           .split(',')
           .map((s) => s.trim())
           .filter(Boolean)
       : [];
+  const selected = expandSelection(
+    { preset: typeof args.preset === 'string' ? args.preset : undefined, modules: explicit },
+    presets,
+    [...available.keys()],
+  );
   const core = JSON.parse(readFileSync(path.join(masterRoot, 'core', 'core.json'), 'utf8'));
   const resolution = resolveModules(selected, available, { coreVersion: core.version });
   if (resolution.errors.length) {
@@ -72,7 +100,7 @@ async function main() {
   if (resolution.added.length) {
     console.log('These modules are needed by the ones you picked:');
     for (const a of resolution.added) console.log(`  + ${a.name} (required by ${a.requiredBy})`);
-    if (!args.yes) {
+    if (!args.yes && !args['dry-run']) {
       if (!process.stdin.isTTY) {
         console.error('Re-run with --yes to include them.');
         process.exit(1);
@@ -85,6 +113,13 @@ async function main() {
         process.exit(1);
       }
     }
+  }
+
+  if (args['dry-run']) {
+    const order = resolution.order;
+    console.log(`Dry run: nothing written. ${order.length} modules in install order:`);
+    for (const name of order) console.log(`  ${name}`);
+    return;
   }
 
   const result = assembleProject({

@@ -2,6 +2,13 @@
 
 Core and modules are versioned independently (see docs/versioning.md). Each release gets a Git tag and an entry here.
 
+## Phases 6 to 11
+
+- Phase 6 to 8: content-management, audit-log, system-settings, media-library, notifications, contact-messages, products, orders, payments (manual entries; no live provider yet).
+- Phase 9: reports (one access-checked summary function) and data-export (CSV with formula protection).
+- Phase 10: Playwright config and smoke specs (`npm run e2e`), generation tests, documentation.
+- Phase 11: generator presets (`--preset`, `--presets`), `--dry-run`, `--list --json`, full-preset generation test.
+
 ## Phases 4, 4b and 5
 
 - Module architecture: `module.json` contract, `defineModule`, dependency-ordered providers, route mounting, permission registry, header slots.

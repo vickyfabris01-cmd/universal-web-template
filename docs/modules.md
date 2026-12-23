@@ -88,3 +88,21 @@ See `docs/versioning.md`. Bump the module's version in `module.json` **and** `in
 ## Dependencies chosen in Phase 5
 
 `user-management` depends on both `authentication` and `roles-permissions` (not only authentication): listing and suspending other people is a permissioned action enforced by database policies that call `has_permission()`.
+
+## Modules added in phases 6 to 9
+
+| Module             | Screen                                     | Permission             |
+| ------------------ | ------------------------------------------ | ---------------------- |
+| content-management | `/app/content`, public `/p/<slug>`         | `content.manage`       |
+| audit-log          | `/app/audit`                               | `audit.read`           |
+| system-settings    | `/app/system-settings`                     | `settings.manage`      |
+| media-library      | `/app/media-library`                       | `media.manage`         |
+| notifications      | `/app/notifications`                       | `notifications.manage` |
+| contact-messages   | `/app/contact-messages`, public `/contact` | `contact.manage`       |
+| products           | `/app/products`                            | `products.manage`      |
+| orders             | `/app/orders`                              | `orders.manage`        |
+| payments           | `/app/payments`                            | `payments.manage`      |
+| reports            | `/app/reports`                             | `reports.read`         |
+| data-export        | `/app/data-export`                         | `export.run`           |
+
+Known limits: payments are recorded by hand (no M-Pesa or card integration), media-library stores addresses rather than uploads, and no database rule has been tested against a live Supabase project.

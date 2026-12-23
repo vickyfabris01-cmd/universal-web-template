@@ -1,0 +1,18 @@
+{
+  "name": "data-export",
+  "version": "0.1.0",
+  "description": "Downloads a table as a CSV file. Each person only gets rows their own access allows.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": { "migrations": [] },
+  "env": [],
+  "routes": [{ "path": "/app/data-export", "access": "protected" }],
+  "permissions": [{ "key": "export.run", "description": "Download tables as CSV" }],
+  "provides": ["data-export"],
+  "setup": ["Edit EXPORTABLE_TABLES in lib/csv.js to list the tables this project may export."]
+}

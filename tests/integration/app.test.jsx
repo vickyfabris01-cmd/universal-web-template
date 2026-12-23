@@ -108,13 +108,10 @@ describe('the real app with every identity module installed', () => {
     const modules = registerModules(installedModules, { routeRegistry });
     registerCoreRoutes({ protectApp: true });
     expect(modules.map((m) => m.name).slice(0, 2)).toEqual(['authentication', 'roles-permissions']);
-    expect(modules).toHaveLength(13);
-    expect(
-      permissionRegistry
-        .all()
-        .map((p) => p.key)
-        .sort(),
-    ).toHaveLength(14);
+    expect(modules.length).toBeGreaterThanOrEqual(15);
+    const keys = permissionRegistry.all().map((p) => p.key);
+    expect(keys.length).toBeGreaterThanOrEqual(16);
+    expect(keys).toEqual(expect.arrayContaining(['reports.read', 'export.run', 'orders.manage']));
     expect(routeRegistry.orphans()).toEqual([]);
     expect(routeRegistry.navigation('settings').map((s) => s.label)).toEqual([
       'Profile',

@@ -1,0 +1,32 @@
+{
+  "minimal": {
+    "description": "Sign-in, users, roles and personal settings only.",
+    "modules": ["user-management", "user-settings"]
+  },
+  "content-site": {
+    "description": "Public pages, contact inbox, media catalogue and site settings.",
+    "modules": [
+      "content-management",
+      "contact-messages",
+      "media-library",
+      "system-settings",
+      "user-management"
+    ]
+  },
+  "business": {
+    "description": "Products, orders, payments, reports and CSV export.",
+    "modules": [
+      "products",
+      "orders",
+      "payments",
+      "reports",
+      "data-export",
+      "notifications",
+      "user-management"
+    ]
+  },
+  "full": {
+    "description": "Every module in this repository.",
+    "modules": ["*"]
+  }
+}

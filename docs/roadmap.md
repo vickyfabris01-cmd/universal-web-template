@@ -16,3 +16,7 @@ A phase is complete only when its deliverable exists, its tests pass and its doc
 | 9     | Data and reporting modules                                               |        |
 | 10    | Integration, testing and documentation                                   |        |
 | 11    | Generator completion                                                     |        |
+
+## Status
+
+Phases 1 to 11 are built. Remaining work is outside the phases: run the migrations on a real Supabase project, connect a payment provider through the payments adapter, connect uploads to the storage adapter, and run `npm run e2e` once Playwright browsers are installed (`npx playwright install`).
