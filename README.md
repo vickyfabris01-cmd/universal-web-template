@@ -28,7 +28,7 @@ Then open `/` (public site demo), `/components` (design system) and `/app` (dash
 
 Phases 1-5 complete: repository, core, design system, module architecture, generator prototype and the identity modules (authentication, roles-permissions, user-management, user-settings). See [docs/roadmap.md](docs/roadmap.md).
 
-Phase 6 in progress: content-management added.
+Phases 6 to 8: content, audit, settings, media, notifications, contact inbox, products, orders, payments (manual).
 
 ## Documentation
 

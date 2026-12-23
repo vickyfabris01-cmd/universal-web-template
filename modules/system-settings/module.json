@@ -1,0 +1,30 @@
+{
+  "name": "system-settings",
+  "version": "0.1.0",
+  "description": "Key-value application settings edited by administrators.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": {
+    "migrations": ["system_settings_001_app_settings.sql"]
+  },
+  "env": [],
+  "routes": [
+    {
+      "path": "/app/system-settings",
+      "access": "protected"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "settings.manage",
+      "description": "Manage system settings"
+    }
+  ],
+  "provides": ["system-settings"],
+  "setup": ["Run the migration, then grant settings.manage to the roles that need it."]
+}

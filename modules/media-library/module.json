@@ -1,0 +1,30 @@
+{
+  "name": "media-library",
+  "version": "0.1.0",
+  "description": "Catalogue of media files by name, address and kind. Uploading through the storage adapter is not included.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": {
+    "migrations": ["media_library_001_media_files.sql"]
+  },
+  "env": [],
+  "routes": [
+    {
+      "path": "/app/media-library",
+      "access": "protected"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "media.manage",
+      "description": "Manage media"
+    }
+  ],
+  "provides": ["media-library"],
+  "setup": ["Run the migration, then grant media.manage to the roles that need it."]
+}

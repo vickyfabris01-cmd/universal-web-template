@@ -1,0 +1,30 @@
+{
+  "name": "payments",
+  "version": "0.1.0",
+  "description": "Manually recorded payments (cash, M-Pesa, card). Live provider integration is not included.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": {
+    "migrations": ["payments_001_payments.sql"]
+  },
+  "env": [],
+  "routes": [
+    {
+      "path": "/app/payments",
+      "access": "protected"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "payments.manage",
+      "description": "Manage payments"
+    }
+  ],
+  "provides": ["payments"],
+  "setup": ["Run the migration, then grant payments.manage to the roles that need it."]
+}

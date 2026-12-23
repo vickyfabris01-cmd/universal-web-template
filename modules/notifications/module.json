@@ -1,0 +1,30 @@
+{
+  "name": "notifications",
+  "version": "0.1.0",
+  "description": "In-app notifications sent by staff; each user can read their own.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": {
+    "migrations": ["notifications_001_notifications.sql"]
+  },
+  "env": [],
+  "routes": [
+    {
+      "path": "/app/notifications",
+      "access": "protected"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "notifications.manage",
+      "description": "Manage notifications"
+    }
+  ],
+  "provides": ["notifications"],
+  "setup": ["Run the migration, then grant notifications.manage to the roles that need it."]
+}

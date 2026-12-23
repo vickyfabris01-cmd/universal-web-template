@@ -1,0 +1,30 @@
+{
+  "name": "orders",
+  "version": "0.1.0",
+  "description": "Customer orders with a status.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": {
+    "migrations": ["orders_001_orders.sql"]
+  },
+  "env": [],
+  "routes": [
+    {
+      "path": "/app/orders",
+      "access": "protected"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "orders.manage",
+      "description": "Manage orders"
+    }
+  ],
+  "provides": ["orders"],
+  "setup": ["Run the migration, then grant orders.manage to the roles that need it."]
+}

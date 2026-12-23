@@ -9,6 +9,12 @@ export default defineModule({
   permissions: manifest.permissions,
   routes: [
     {
+      path: '/p/:slug',
+      access: 'public',
+      component: () => import('./pages/PublicPage.jsx'),
+      title: 'Page',
+    },
+    {
       mount: 'app',
       path: 'content',
       access: 'protected',

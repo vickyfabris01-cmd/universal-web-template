@@ -1,0 +1,30 @@
+{
+  "name": "products",
+  "version": "0.1.0",
+  "description": "Product catalogue with price in cents.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": {
+    "migrations": ["products_001_products.sql"]
+  },
+  "env": [],
+  "routes": [
+    {
+      "path": "/app/products",
+      "access": "protected"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "products.manage",
+      "description": "Manage products"
+    }
+  ],
+  "provides": ["products"],
+  "setup": ["Run the migration, then grant products.manage to the roles that need it."]
+}

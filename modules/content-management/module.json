@@ -8,7 +8,10 @@
   "adapters": [],
   "database": { "migrations": ["content_management_001_pages.sql"] },
   "env": [],
-  "routes": [{ "path": "/app/content", "access": "protected" }],
+  "routes": [
+    { "path": "/p/:slug", "access": "public" },
+    { "path": "/app/content", "access": "protected" }
+  ],
   "permissions": [{ "key": "content.manage", "description": "Create, edit and publish pages" }],
   "provides": ["content.pages"],
   "setup": ["Run the migration, then grant content.manage to the roles that edit content."]

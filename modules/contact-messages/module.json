@@ -1,0 +1,34 @@
+{
+  "name": "contact-messages",
+  "version": "0.1.0",
+  "description": "Messages sent from the public form at /contact, read by staff.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": {
+    "authentication": ">=0.1.0 <1.0.0",
+    "roles-permissions": ">=0.1.0 <1.0.0"
+  },
+  "packages": {},
+  "adapters": [],
+  "database": {
+    "migrations": ["contact_messages_001_contact_messages.sql"]
+  },
+  "env": [],
+  "routes": [
+    {
+      "path": "/app/contact-messages",
+      "access": "protected"
+    },
+    {
+      "path": "/contact",
+      "access": "public"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "contact.manage",
+      "description": "Manage contact inbox"
+    }
+  ],
+  "provides": ["contact-messages"],
+  "setup": ["Run the migration, then grant contact.manage to the roles that need it."]
+}

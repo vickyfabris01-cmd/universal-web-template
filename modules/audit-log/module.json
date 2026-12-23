@@ -1,0 +1,17 @@
+{
+  "name": "audit-log",
+  "version": "0.1.0",
+  "description": "Records role changes in the database and shows them to administrators.",
+  "core": ">=0.1.0 <1.0.0",
+  "dependencies": { "authentication": ">=0.1.0 <1.0.0", "roles-permissions": ">=0.1.0 <1.0.0" },
+  "packages": {},
+  "adapters": [],
+  "database": { "migrations": ["audit_log_001_entries.sql"] },
+  "env": [],
+  "routes": [{ "path": "/app/audit", "access": "protected" }],
+  "permissions": [{ "key": "audit.read", "description": "View the audit log" }],
+  "provides": ["audit.log"],
+  "setup": [
+    "Run the migration, then grant audit.read. Attach public.record_audit() as a trigger to any other table to track it."
+  ]
+}

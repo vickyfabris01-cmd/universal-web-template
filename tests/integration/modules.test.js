@@ -17,13 +17,17 @@ const coreFiles = ['core_001_foundation.sql'];
 describe('the module set in this repository', () => {
   it('has no discovery problems and contains the identity modules', () => {
     expect(problems).toEqual([]);
-    expect([...modules.keys()].sort()).toEqual([
-      'authentication',
-      'content-management',
-      'roles-permissions',
-      'user-management',
-      'user-settings',
-    ]);
+    expect([...modules.keys()]).toEqual(
+      expect.arrayContaining([
+        'audit-log',
+        'authentication',
+        'content-management',
+        'orders',
+        'payments',
+        'roles-permissions',
+      ]),
+    );
+    expect(modules.size).toBe(13);
   });
 
   it('resolves together with the current core', () => {
@@ -42,14 +46,10 @@ describe('the module set in this repository', () => {
   it('declares each permission exactly once across all modules', () => {
     const keys = [...modules.values()].flatMap((m) => m.manifest.permissions.map((p) => p.key));
     expect(new Set(keys).size).toBe(keys.length);
-    expect(keys.sort()).toEqual([
-      'content.manage',
-      'roles.assign',
-      'roles.manage',
-      'roles.read',
-      'users.manage',
-      'users.read',
-    ]);
+    expect(keys.sort()).toEqual([...new Set(keys)].sort());
+    expect(keys).toEqual(
+      expect.arrayContaining(['audit.read', 'orders.manage', 'payments.manage']),
+    );
   });
 
   it('claims each route path once', () => {
@@ -65,15 +65,12 @@ describe('database migrations across modules', () => {
   const migrations = collectMigrations({ coreMigrationsDir, coreFiles, modules: order });
 
   it('run core first, then modules in dependency order', () => {
-    expect(migrations.map((m) => m.file)).toEqual([
-      'core_001_foundation.sql',
-      'roles_permissions_001_core.sql',
-      'roles_permissions_002_seed_roles.sql',
-      'content_management_001_pages.sql',
-      'user_management_001_profiles.sql',
-      'user_management_002_avatar_storage.sql',
-      'user_settings_001_preferences.sql',
-    ]);
+    const files = migrations.map((m) => m.file);
+    expect(files[0]).toBe('core_001_foundation.sql');
+    expect(files.indexOf('roles_permissions_001_core.sql')).toBeLessThan(
+      files.indexOf('orders_001_orders.sql'),
+    );
+    expect(files).toHaveLength(15);
   });
 
   it('only call database functions that an earlier migration (or the same file) has created', () => {

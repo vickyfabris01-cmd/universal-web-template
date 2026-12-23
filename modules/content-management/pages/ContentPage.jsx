@@ -27,6 +27,16 @@ export default function ContentPage() {
       setDraft(null);
       await load();
     });
+  const [confirming, setConfirming] = useState(false);
+  const remove = () => {
+    if (!confirming) return setConfirming(true);
+    run(async () => {
+      await service.remove(draft.id);
+      setConfirming(false);
+      setDraft(null);
+      await load();
+    });
+  };
   const add = (event) => {
     event.preventDefault();
     if (!title.trim()) return;
@@ -65,8 +75,17 @@ export default function ContentPage() {
             <button className={button} onClick={() => save('published')}>
               Publish
             </button>
-            <button className={button} onClick={() => setDraft(null)}>
+            <button
+              className={button}
+              onClick={() => {
+                setConfirming(false);
+                setDraft(null);
+              }}
+            >
               Cancel
+            </button>
+            <button className={button} onClick={remove}>
+              {confirming ? 'Confirm delete' : 'Delete'}
             </button>
           </div>
         </div>
